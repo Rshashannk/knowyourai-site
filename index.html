@@ -257,7 +257,7 @@ footer { border-top: 1px solid var(--hair); padding-block: 28px 40px; display: f
   }
 
   // Early-access form. Set FORM_ENDPOINT to a free form service (Formspree or similar) to receive requests.
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = "https://formspree.io/f/xaeoroje";
   const form = document.getElementById("ask-form"), msg = document.getElementById("msg");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -265,7 +265,7 @@ footer { border-top: 1px solid var(--hair); padding-block: 28px 40px; display: f
     if (bad) { msg.className = "msg"; msg.textContent = bad.type === "email" ? "Enter a work email like you@company.com." : "Add your company name."; bad.focus(); return; }
     if (!FORM_ENDPOINT) { msg.className = "msg"; msg.innerHTML = 'Requests open with the launch. Until then, message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>'; return; }
     try {
-      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: "Know Your AI early access request" }) });
       if (!r.ok) throw new Error();
       form.hidden = true; msg.className = "msg done"; msg.textContent = "Thanks. We'll email you to set up your first scan.";
     } catch { msg.className = "msg"; msg.innerHTML = 'That didn\'t go through. Try again, or message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>'; }
