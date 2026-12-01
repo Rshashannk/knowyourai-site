@@ -266,9 +266,9 @@ footer { border-top: 1px solid var(--hair); padding-block: 28px 40px; display: f
     if (!FORM_ENDPOINT) { msg.className = "msg"; msg.innerHTML = 'Requests open with the launch. Until then, message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>'; return; }
     try {
       const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), _subject: "Know Your AI early access request" }) });
-      if (!r.ok) throw new Error();
+      if (!r.ok) { let why = ""; try { const j = await r.json(); why = (j.errors || []).map((x) => x.message).join(" ") || j.error || ""; } catch {} throw new Error(why); }
       form.hidden = true; msg.className = "msg done"; msg.textContent = "Thanks. We'll email you to set up your first scan.";
-    } catch { msg.className = "msg"; msg.innerHTML = 'That didn\'t go through. Try again, or message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>'; }
+    } catch (err) { msg.className = "msg"; msg.innerHTML = 'That didn\'t go through' + (err && err.message ? ' (' + err.message.replace(/[<>&]/g, '') + ')' : '') + '. Try again, or message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>.'; }
   });
 })();
 </script>
