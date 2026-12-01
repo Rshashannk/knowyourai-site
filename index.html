@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Know Your AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Know your AI before it knows too much. See what every AI in your app can read, do and send, and close the gaps before anything leaks.">
+<meta property="og:title" content="Know Your AI">
+<meta property="og:description" content="Know your AI before it knows too much.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0D12'/%3E%3Crect x='7' y='14' width='18' height='4' rx='2' fill='%23F5F6F8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a night scene with one lit window. Scrolling walks you up to it until the window fills the screen and you see what the AI sees. Quiet sections after, lit by the same warm light. */
+:root {
+  --paper: #070A12;
+  --ink: #E9ECF2;
+  --soft: #8A93A6;
+  --hair: #1C2230;
+  --bar: #E9ECF2;
+  --signal: #FF7A6E;
+  --calm: #3DD6C3;
+  --glow: #F4C976;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.tag { font: 400 0.78rem var(--mono); letter-spacing: 0.06em; color: var(--soft); }
+
+/* Nav */
+.nav { display: flex; justify-content: space-between; align-items: center; padding-block: 28px; gap: 16px; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 1rem var(--display); letter-spacing: -0.01em; }
+.mark i { width: 18px; height: 18px; border-radius: 4px; background: var(--ink); position: relative; }
+.mark i::after { content: ""; position: absolute; left: 4px; right: 4px; top: 7px; height: 4px; border-radius: 2px; background: var(--paper); }
+.link { font-size: 0.95rem; text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+
+/* Night window */
+.night { position: relative; height: 320vh; }
+.night .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(120% 80% at 50% 110%, #101829 0%, var(--paper) 60%); }
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.nav-wrap { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 5; }
+.copy { position: absolute; z-index: 4; left: 0; right: 0; top: 11vh; text-align: center; display: grid; justify-items: center; gap: 22px; will-change: opacity, transform; }
+.copy h1 { font-size: clamp(2.6rem, 6.6vw, 5.6rem); max-width: 13ch; }
+.copy h1 em { font-style: normal; color: var(--glow); }
+.copy .sub { max-width: 46ch; font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--soft); }
+.win { position: absolute; z-index: 2; inset: 0; clip-path: inset(var(--t) var(--s) var(--b) var(--s) round var(--r)); --t: 71%; --b: 3%; --s: 41%; --r: 10px; }
+.win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 14%; filter: blur(var(--blur, 6px)) brightness(var(--dim, .75)); transform: scale(var(--zoom, 1.25)); transform-origin: 30% 30%; }
+.win .warm { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--glow) 55%, transparent), color-mix(in srgb, #8A4B12 60%, transparent)); mix-blend-mode: multiply; opacity: var(--warm, 1); }
+.win .bars { position: absolute; inset: 0; opacity: var(--bars, 1); background:
+  linear-gradient(var(--paper), var(--paper)) center / 6px 100% no-repeat,
+  linear-gradient(var(--paper), var(--paper)) center / 100% 6px no-repeat; }
+.spill { position: absolute; z-index: 1; left: 50%; bottom: -10vh; width: 70vw; height: 40vh; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 30%, color-mix(in srgb, var(--glow) 22%, transparent), transparent 70%); opacity: var(--spill, 1); pointer-events: none; }
+.night .caption { position: absolute; z-index: 4; left: 50%; bottom: 5vh; transform: translateX(-50%); font: 400 0.82rem var(--mono); color: var(--ink); background: color-mix(in srgb, var(--paper) 80%, transparent); border: 1px solid var(--hair); padding: 8px 14px; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .5s; }
+.night .caption.on { opacity: 1; }
+.cue { position: absolute; z-index: 4; left: 60%; bottom: 12vh; transform: translateX(24px); font: 400 0.78rem var(--mono); color: var(--soft); display: grid; justify-items: center; gap: 8px; }
+.cue span { width: 1px; height: 26px; background: var(--soft); }
+@media (prefers-reduced-motion: no-preference) { .cue span { animation: drip 2s ease-in-out infinite; transform-origin: top; } @keyframes drip { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } } }
+.btn { font: 500 1rem var(--body); background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 15px 26px; text-decoration: none; cursor: pointer; transition: transform .2s; display: inline-block; }
+.btn:hover { transform: translateY(-2px); }
+.btn.glow { background: var(--glow); color: #1A1206; }
+@media (max-width: 720px) { .cue { left: 50%; bottom: 3vh; transform: translateX(-50%); } .copy { top: 10vh; } .win { --s: 18%; --t: 58%; --b: 8%; } .night .caption { white-space: normal; text-align: center; width: max-content; max-width: 88vw; } }
+
+/* The record */
+.record-sec { border-top: 1px solid var(--hair); padding-block: clamp(80px, 14vh, 150px); }
+.record-sec .intro { display: grid; gap: 14px; max-width: 40ch; margin-bottom: 56px; }
+.record-sec h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.record { border-top: 1px solid var(--ink); }
+.line { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding-block: 26px; border-bottom: 1px solid var(--hair); }
+.line .k { font: 400 0.8rem var(--mono); color: var(--soft); letter-spacing: 0.04em; }
+.line .v { font: 400 clamp(1.25rem, 2.4vw, 1.9rem)/1.25 var(--display); letter-spacing: -0.015em; position: relative; }
+.line .v .cover { position: absolute; left: 0; top: 0.12em; bottom: 0.08em; width: 100%; max-width: var(--w, 14ch); background: var(--bar); border-radius: 4px; transform-origin: right; transition: transform .8s cubic-bezier(.7,0,.2,1); }
+.line.open .v .cover { transform: scaleX(0); }
+.line .src { font: 400 0.78rem var(--mono); color: var(--soft); white-space: nowrap; opacity: 0; transition: opacity .6s .4s; }
+.line.open .src { opacity: 1; }
+.line.alarm .v { color: var(--signal); }
+.verdict { margin-top: 48px; display: grid; gap: 18px; max-width: 46ch; }
+.verdict p { font: 400 clamp(1.3rem, 2.4vw, 1.75rem)/1.35 var(--display); letter-spacing: -0.015em; }
+.verdict .fix { font: 400 0.86rem/1.7 var(--mono); color: var(--soft); overflow-wrap: anywhere; border-left: 2px solid var(--calm); padding-left: 16px; }
+.verdict .fix b { color: var(--calm); font-weight: 500; }
+@media (max-width: 720px) {
+  .line { grid-template-columns: 1fr; gap: 6px; padding-block: 20px; }
+  .line .src { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .line .v .cover, .hero h1 .r { transition: none; } }
+
+/* Three words */
+.words { border-top: 1px solid var(--hair); padding-block: clamp(80px, 14vh, 150px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.words div { display: grid; gap: 12px; align-content: start; }
+.words h2 { font-size: clamp(2.6rem, 5vw, 4rem); }
+.words p { color: var(--soft); max-width: 30ch; }
+@media (max-width: 720px) { .words { grid-template-columns: 1fr; gap: 44px; } }
+
+/* Trust */
+.trust { border-top: 1px solid var(--hair); padding-block: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.trust p { color: var(--soft); font-size: 0.98rem; }
+.trust b { color: var(--ink); font-weight: 500; display: block; margin-bottom: 4px; }
+@media (max-width: 720px) { .trust { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Ask */
+.ask { border-top: 1px solid var(--ink); padding-block: clamp(90px, 16vh, 170px); display: grid; gap: 30px; }
+.ask h2 { font-size: clamp(2.6rem, 7vw, 6rem); max-width: 12ch; }
+.ask .sub { color: var(--soft); max-width: 48ch; font-size: 1.1rem; }
+form { display: flex; gap: 12px; flex-wrap: wrap; max-width: 720px; }
+.field { flex: 1 1 220px; min-width: 0; display: grid; gap: 6px; }
+.field label { font: 400 0.75rem var(--mono); color: var(--soft); letter-spacing: 0.05em; }
+input { width: 100%; font: 1rem var(--body); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 12px 2px; border-radius: 0; }
+input::placeholder { color: var(--soft); opacity: .7; }
+form .btn { align-self: end; }
+.msg { font-size: 0.92rem; color: var(--soft); }
+.msg.done { color: var(--calm); }
+
+footer { border-top: 1px solid var(--hair); padding-block: 28px 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; color: var(--soft); }
+</style>
+</head>
+<body>
+<section class="night" id="top" aria-label="Know Your AI">
+  <div class="stage">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="wrap nav-wrap"><nav class="nav" aria-label="Main">
+      <a class="mark" href="#top"><i aria-hidden="true"></i>Know Your AI</a>
+      <a class="link" href="#ask">Request early access</a>
+    </nav></div>
+    <div class="copy wrap" id="copy">
+      <span class="tag">For teams bringing AI into their products, tools and systems</span>
+      <h1>Know your AI before it knows too&nbsp;<em>much.</em></h1>
+      <p class="sub">See what every AI in your app can read, do and send, and close the gaps before anything leaks.</p>
+      <a class="btn glow" href="#ask">Request early access</a>
+    </div>
+    <div class="spill" id="spill" aria-hidden="true"></div>
+    <div class="win" id="win">
+      <img src="assets/support-bot.jpg" alt="Inside the window: the Know Your AI console showing that support-bot can leak about 200 customers' emails and names through send_email.">
+      <div class="warm" aria-hidden="true"></div>
+      <div class="bars" aria-hidden="true"></div>
+    </div>
+    <div class="cue" id="cue" aria-hidden="true"><span></span>look inside</div>
+    <div class="caption" id="caption">This is what one support bot could see. Nobody had checked.</div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="record-sec" id="record" aria-label="What one support bot knows">
+    <div class="intro">
+      <span class="tag">support-bot · a demo company</span>
+      <h2>One bot. Built in a week. Here's what it knows.</h2>
+    </div>
+    <div class="record">
+      <div class="line"><span class="k">it can read</span><span class="v">Customer emails and names<span class="cover" style="--w:15ch"></span></span><span class="src">column grant · customers</span></div>
+      <div class="line"><span class="k">how many people</span><span class="v">About 200<span class="cover" style="--w:6ch"></span></span><span class="src">table statistics</span></div>
+      <div class="line"><span class="k">it listens to</span><span class="v">Messages from anyone on the internet<span class="cover" style="--w:20ch"></span></span><span class="src">web chat handler</span></div>
+      <div class="line"><span class="k">it can do</span><span class="v">Send an email to any address<span class="cover" style="--w:16ch"></span></span><span class="src">support_bot.py:24</span></div>
+      <div class="line alarm"><span class="k">together</span><span class="v">One crafted message could walk that data out<span class="cover" style="--w:24ch"></span></span><span class="src">read + outside input + send</span></div>
+    </div>
+    <div class="verdict">
+      <p>Nobody chose this. It added up, one reasonable step at a time.</p>
+      <p class="fix"><b>Know Your AI found it in minutes</b> and wrote the fix to copy:<br>REVOKE SELECT (email, first_name) ON customers FROM ai_support_bot;<br>remove tool: send_email</p>
+    </div>
+  </section>
+
+  <section class="words" aria-label="Three questions for every AI">
+    <div><h2>Read.</h2><p>Which customer details each AI can reach, and the permission that lets it.</p></div>
+    <div><h2>Do.</h2><p>Which tools it can call. Anything that sends, deletes, pays or runs code gets flagged.</p></div>
+    <div><h2>Send.</h2><p>Which outside services get your data, and from which line of code.</p></div>
+  </section>
+
+  <section class="trust" aria-label="How it treats your data">
+    <p><b>Runs inside your network.</b>Only names and labels leave. Customer data never does.</p>
+    <p><b>Only reads.</b>It never changes a table, a role or a tool. You apply the fixes.</p>
+    <p><b>Works with your databases.</b>PostgreSQL, MySQL, MariaDB, Oracle, SQL Server and SQLite.</p>
+  </section>
+
+  <section class="ask" id="ask">
+    <span class="tag">Early access · a few founders, free</span>
+    <h2>Find out what your AI knows.</h2>
+    <p class="sub">We'll run the first scan with you, hand you a report for every AI you build or connect, and build what you need next.</p>
+    <form id="ask-form" novalidate>
+      <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+      <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" placeholder="Company name" required></div>
+      <button class="btn glow" type="submit">Request access</button>
+    </form>
+    <p class="msg" id="msg" aria-live="polite">Or talk to the founder directly on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a> or <a href="https://x.com/Shashannk22" rel="noopener">X</a>.</p>
+  </section>
+
+  <footer>
+    <span>Know Your AI · built by <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">Shashannk</a></span>
+    <span><a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a> · <a href="https://x.com/Shashannk22" rel="noopener">X</a></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Stars: a still sky with a few slow twinkles.
+  const cv = document.getElementById("stars"), cx = cv.getContext("2d"); let stars = [];
+  function sky() {
+    const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    stars = Array.from({ length: Math.round(r.width * r.height / 9000) }, () => ({ x: Math.random() * r.width, y: Math.random() * r.height * 0.75, s: Math.random() * 1.2 + 0.3, p: Math.random() * 6.28 }));
+  }
+  function twinkle(t) {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    for (const st of stars) { cx.globalAlpha = 0.35 + 0.35 * Math.sin(t / 1400 + st.p); cx.fillStyle = "#E9ECF2"; cx.beginPath(); cx.arc(st.x, st.y, st.s, 0, 6.28); cx.fill(); }
+    if (!reduce) requestAnimationFrame(twinkle);
+  }
+  sky(); addEventListener("resize", sky); requestAnimationFrame(twinkle);
+
+  // The window: scrolling walks you up to it until it fills the screen.
+  const night = document.querySelector(".night"), win = document.getElementById("win"), copy = document.getElementById("copy");
+  const navw = document.querySelector(".nav-wrap"), spill = document.getElementById("spill"), cue = document.getElementById("cue"), cap = document.getElementById("caption");
+  const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => 1 - Math.pow(1 - k, 3);
+  function walk() {
+    const total = night.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(1, -night.getBoundingClientRect().top / total));
+    const k = ease(Math.min(1, p / 0.8)), narrow = innerWidth < 720;
+    const s0 = narrow ? 18 : 41;
+    win.style.setProperty("--t", lerp(narrow ? 58 : 71, 0, k) + "%");
+    win.style.setProperty("--b", lerp(narrow ? 8 : 3, 0, k) + "%");
+    win.style.setProperty("--s", lerp(s0, 0, k) + "%");
+    win.style.setProperty("--r", lerp(10, 0, k) + "px");
+    win.style.setProperty("--blur", lerp(6, 0, Math.min(1, k * 1.3)) + "px");
+    win.style.setProperty("--dim", lerp(.75, 1, k));
+    win.style.setProperty("--zoom", lerp(1.25, 1, k));
+    win.style.setProperty("--warm", Math.max(0, 1 - k * 1.4));
+    win.style.setProperty("--bars", Math.max(0, 1 - k * 2.2));
+    spill.style.setProperty("--spill", 1 - k);
+    copy.style.opacity = Math.max(0, 1 - k * 2.4);
+    copy.style.transform = `translateY(${-k * 60}px)`;
+    copy.style.pointerEvents = k > 0.3 ? "none" : "auto";
+    cue.style.opacity = Math.max(0, 1 - p * 8);
+    navw.style.opacity = Math.max(0, 1 - k * 2.4); navw.style.pointerEvents = k > 0.3 ? "none" : "auto";
+    cap.classList.toggle("on", k > 0.92);
+  }
+  addEventListener("scroll", walk, { passive: true }); addEventListener("resize", walk); walk();
+
+  // Each line of the record uncovers itself as it reaches the middle of the screen.
+  const lines = [...document.querySelectorAll(".line")];
+  if (reduce || !("IntersectionObserver" in window)) lines.forEach((l) => l.classList.add("open"));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("open"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -35% 0px" });
+    lines.forEach((l) => io.observe(l));
+  }
+
+  // Early-access form. Set FORM_ENDPOINT to a free form service (Formspree or similar) to receive requests.
+  const FORM_ENDPOINT = "";
+  const form = document.getElementById("ask-form"), msg = document.getElementById("msg");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll("[required]")].find((el) => !el.value.trim() || !el.checkValidity());
+    if (bad) { msg.className = "msg"; msg.textContent = bad.type === "email" ? "Enter a work email like you@company.com." : "Add your company name."; bad.focus(); return; }
+    if (!FORM_ENDPOINT) { msg.className = "msg"; msg.innerHTML = 'Requests open with the launch. Until then, message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>'; return; }
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      if (!r.ok) throw new Error();
+      form.hidden = true; msg.className = "msg done"; msg.textContent = "Thanks. We'll email you to set up your first scan.";
+    } catch { msg.className = "msg"; msg.innerHTML = 'That didn\'t go through. Try again, or message the founder on <a href="https://www.linkedin.com/in/rshashannk/" rel="noopener">LinkedIn</a>'; }
+  });
+})();
+</script>
+</body>
+</html>
