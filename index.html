@@ -69,26 +69,38 @@ p { margin: 0; }
 .pnav .go:hover { background: #e5e5e5; }
 .hero-title { position: absolute; margin: 0; color: #fff; font-weight: 500; font-size: 14vw; letter-spacing: -0.04em; line-height: 0.95; text-wrap: nowrap; }
 .w1 { left: 16px; top: 18%; } .w2 { right: 16px; top: 38%; } .w3 { left: 18%; top: 58%; }
-.hero .desc { position: absolute; left: 24px; top: 46%; max-width: 250px; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.9); }
+.hero .lede { position: absolute; left: 24px; top: 46%; max-width: 330px; z-index: 5; }
+.hero .desc { font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.9); }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero .cta .btn { padding: 12px 22px; font-size: 0.95rem; }
+.btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.btn.ghost:hover { background: rgba(255,255,255,.12); }
 .hero .desc b { font-weight: 500; color: #fff; display: block; margin-bottom: 6px; }
-.stat { position: absolute; }
-.stat .row { display: flex; align-items: center; gap: 12px; }
-.stat .num { font-size: 2.25rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
-.stat .lab { font-size: 0.78rem; color: rgba(255,255,255,.7); margin-top: 6px; }
-.stat .div { display: none; height: 1px; width: 96px; background: rgba(255,255,255,.4); }
-.s1 { right: 24px; top: 14%; text-align: right; } .s1 .row { justify-content: flex-end; } .s1 .div { transform: rotate(20deg); }
-.s2 { left: 24px; bottom: 80px; } .s2 .div { transform: rotate(-20deg); }
-.s3 { right: 24px; bottom: 64px; text-align: right; } .s3 .row { justify-content: flex-end; } .s3 .div { transform: rotate(-20deg); }
-@media (max-width: 767px) { .pnav .links { display: none; } .pnav .brand { padding: 10px 18px 10px 14px; } .pnav .go { padding: 10px 18px; } .hero-title { font-size: 25vw; } .w1 { top: 15%; } .w2 { top: 31%; } .w3 { top: 47%; left: 22%; } .hero .desc { top: auto; bottom: 150px; } .s1 { display: none; } .s2, .s3 { bottom: 56px; } .stat .lab { max-width: 150px; } }
+@media (max-width: 767px) { .pnav .links { display: none; } .pnav .brand { padding: 10px 18px 10px 14px; } .pnav .go { padding: 10px 18px; } .hero-title { font-size: 25vw; } .w1 { top: 15%; } .w2 { top: 31%; } .w3 { top: 47%; left: 22%; } .hero .lede { top: auto; bottom: 64px; max-width: 330px; } .hero .cta .btn { padding: 11px 17px; font-size: 0.9rem; }  }
+@media (min-width: 768px) and (max-width: 1023px) { .pnav .links { display: none; } }
+@media (min-width: 768px) and (max-width: 1279px) { .hero .lede { top: auto; bottom: 64px; max-width: 440px; } }
+@media (min-width: 768px) and (max-width: 1439px) { .hero .w3 { left: 52%; top: 52%; } }
 @media (min-width: 768px) {
   .pnav { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); }
   .hero-title { font-size: 13vw; } .w1 { left: 40px; } .w2 { right: 40px; } .w3 { left: 28%; }
-  .hero .desc { left: 40px; }
-  .stat .num { font-size: 3rem; } .stat .lab { font-size: 0.875rem; } .stat .div { display: block; }
-  .s1 { right: 96px; } .s2 { left: 80px; bottom: 96px; } .s3 { right: 80px; bottom: 80px; }
+  .hero .lede { left: 40px; max-width: 360px; } .hero .cta .btn { padding: 12px 22px; font-size: 0.95rem; }
 }
 .btn { font: 400 1rem var(--body); background: #fff; color: #000; border: 0; border-radius: 999px; padding: 15px 26px; text-decoration: none; cursor: pointer; transition: background .2s; display: inline-block; }
 .btn:hover { background: #e5e5e5; }
+
+/* Demo */
+.demo { border-top: 1px solid var(--hair); padding-block: clamp(72px, 12vh, 130px); }
+.demo .intro { display: grid; gap: 14px; max-width: 46ch; margin-bottom: 40px; }
+.demo h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.demo .sub { color: var(--soft); font-size: 1.05rem; line-height: 1.55; }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--hair); background: #fff; }
+.shot figcaption { margin-top: 12px; font: 400 0.8rem var(--mono); color: var(--soft); letter-spacing: 0.04em; }
+.facts { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--hair); }
+.facts li { padding-top: 24px; display: grid; gap: 8px; }
+.facts .num { font: 500 clamp(2.4rem, 5vw, 3.6rem)/1 var(--display); letter-spacing: -0.03em; }
+.facts .lab { color: var(--soft); font-size: 0.95rem; }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts li { grid-template-columns: 4rem 1fr; align-items: baseline; padding-block: 16px; border-bottom: 1px solid var(--hair); } }
 
 /* The record */
 .record-sec { border-top: 1px solid var(--hair); padding-block: clamp(80px, 14vh, 150px); }
@@ -151,8 +163,9 @@ footer { border-top: 1px solid var(--hair); padding-block: 28px 40px; display: f
       <span>KnowYour<b class="ai">AI</b></span>
     </a>
     <div class="links pill">
+      <a href="#demo">demo</a>
       <a href="#record">how a leak forms</a>
-      <a href="#questions">read · do · send</a>
+      <a href="#questions">what it checks</a>
       <a href="#trust">privacy</a>
     </div>
     <a class="go" href="#ask">get early access</a>
@@ -160,14 +173,31 @@ footer { border-top: 1px solid var(--hair); padding-block: 28px 40px; display: f
   <h1 class="hero-title w1"><span>know</span><span class="sr"> your AI before it knows too much</span></h1>
   <span class="hero-title w2" aria-hidden="true">your</span>
   <span class="hero-title w3" aria-hidden="true">ai</span>
-  <p class="desc"><b>before it knows too much.</b>see what every ai in your app can read, do and send, and close the gaps before anything leaks.</p>
-  <div class="stat s1"><div class="row"><span class="div" aria-hidden="true"></span><span class="num">0</span></div><p class="lab">customer records leave your network</p></div>
+  <div class="lede">
+    <p class="desc"><b>before it knows too much.</b>see what every ai in your app can read, do and send, and close the gaps before anything leaks.</p>
+    <div class="cta"><a class="btn" href="#demo">watch the demo</a><a class="btn ghost" href="#ask">get early access</a></div>
+  </div>
   <div class="fade" aria-hidden="true"></div>
-  <div class="stat s2"><div class="row"><span class="num">6</span><span class="div" aria-hidden="true"></span></div><p class="lab">databases it understands</p></div>
-  <div class="stat s3"><div class="row"><span class="div" aria-hidden="true"></span><span class="num">3</span></div><p class="lab">questions for every ai: read, do, send</p></div>
 </section>
 
 <div class="wrap">
+  <section class="demo" id="demo" aria-label="Product demo">
+    <div class="intro">
+      <span class="tag">demo · a made-up company, no real data</span>
+      <h2>See what your AI can reach. In 20 seconds.</h2>
+      <p class="sub">The real scanner and the real console, run on a demo company. It finds every AI, says what each can read, do and send, and writes the fix.</p>
+    </div>
+    <figure class="shot">
+      <img src="assets/demo.gif" width="1000" height="625" alt="Screen recording of the KnowYourAI console: an overview of which AI can read which customer data, the support-bot with its tools and where it sends data, a suggested fix to copy, and a shareable Trust Card." loading="lazy" decoding="async">
+      <figcaption>Overview, one AI in detail, the fix, and the Trust Card.</figcaption>
+    </figure>
+    <ul class="facts">
+      <li><span class="num">0</span><span class="lab">customer records leave your network</span></li>
+      <li><span class="num">6</span><span class="lab">databases it understands</span></li>
+      <li><span class="num">3</span><span class="lab">questions for every AI: read, do, send</span></li>
+    </ul>
+  </section>
+
   <section class="record-sec" id="record" aria-label="What one support bot knows">
     <div class="intro">
       <span class="tag">support-bot · a demo company</span>
